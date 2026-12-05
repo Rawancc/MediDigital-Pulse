@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from itertools import product
+from html import escape as html_escape
 from pathlib import Path
 from typing import Any
 
@@ -368,6 +369,69 @@ st.markdown(
         fill: #21180B !important;
       }
 
+      /* FINAL TEXT VISIBILITY FIX: BaseWeb selected-country tag labels.
+         Keep the chip fill cream/gold and force the actual label glyphs dark.
+         -webkit-text-fill-color is included because some BaseWeb builds use it
+         independently of the CSS color property. */
+      [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
+      [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
+      [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] span,
+      [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] div,
+      .st-key-country_filter [data-baseweb="tag"],
+      .st-key-country_filter [data-baseweb="tag"] * {
+        color: #21180B !important;
+        -webkit-text-fill-color: #21180B !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        text-shadow: none !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+      }
+      [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] > span,
+      .st-key-country_filter [data-baseweb="tag"] > span {
+        font-size: .82rem !important;
+        line-height: 1.25 !important;
+      }
+
+      /* Reliable country selection labels. Streamlit's native BaseWeb chips are
+         hidden because their text is not rendering reliably with the custom theme.
+         The selected values are re-rendered as normal HTML badges immediately below
+         the multiselect, so labels remain visible without depending on BaseWeb internals. */
+      .st-key-country_filter [data-baseweb="tag"] {
+        display: none !important;
+      }
+      .mdp-selected-country-wrap {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        margin: 7px 0 2px 0 !important;
+        width: 100% !important;
+      }
+      .mdp-selected-country-chip {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 10px !important;
+        border: 1px solid #D6AD58 !important;
+        border-radius: 7px !important;
+        background: linear-gradient(115deg, #F7F0E3 0%, #E9D9B9 58%, #D6AD58 100%) !important;
+        color: #21180B !important;
+        -webkit-text-fill-color: #21180B !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+        font-size: .82rem !important;
+        font-weight: 500 !important;
+        line-height: 1.25 !important;
+        white-space: nowrap !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .mdp-selected-country-empty {
+        margin: 7px 0 2px 0 !important;
+        color: #B8AD9A !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+        font-size: .8rem !important;
+      }
+
       /* BaseWeb range-slider active rail and both handles. The TOML theme below
          also sets primaryColor to cream, so the component's own accent is cream. */
       [data-testid="stSidebar"] [data-testid="stSlider"] [data-baseweb="slider"] [role="progressbar"],
@@ -381,6 +445,40 @@ st.markdown(
         background: #F1E8D7 !important;
         background-color: #F1E8D7 !important;
         border: 2px solid #D6AD58 !important;
+      }
+
+      /* Country selector is a popover with checkboxes, not a multiselect input.
+         This avoids rendering native selected-token chips/blank boxes entirely. */
+      [data-testid="stSidebar"] [data-testid="stPopover"] > button {
+        width: 100% !important;
+        justify-content: space-between !important;
+        background: linear-gradient(115deg, #F1E8D7 0%, #E9D9B9 58%, #D6AD58 100%) !important;
+        border: 1px solid #D6AD58 !important;
+        color: #21180B !important;
+        border-radius: 9px !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+      }
+      [data-testid="stSidebar"] [data-testid="stPopover"] > button * {
+        color: #21180B !important;
+        fill: #21180B !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+      }
+      [data-testid="stPopoverBody"] {
+        background: linear-gradient(145deg, #F1E8D7 0%, #E9D9B9 58%, #D6AD58 100%) !important;
+        border: 1px solid #D6AD58 !important;
+        border-radius: 11px !important;
+      }
+      [data-testid="stPopoverBody"] [data-testid="stCheckbox"] label,
+      [data-testid="stPopoverBody"] [data-testid="stCheckbox"] p,
+      [data-testid="stPopoverBody"] [data-testid="stWidgetLabel"] {
+        color: #21180B !important;
+        -webkit-text-fill-color: #21180B !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+      }
+      [data-testid="stPopoverBody"] button {
+        border-color: #D6AD58 !important;
+        background: linear-gradient(115deg, #B98731, #F1D991) !important;
+        color: #21180B !important;
       }
 
     </style>
@@ -592,13 +690,54 @@ st.sidebar.caption("Filters update the charts and tables on this page.")
 all_countries = [c for c in COUNTRY_ORDER if c in data["country_code"].unique()]
 all_countries += sorted(set(data["country_code"].unique()) - set(all_countries))
 country_options = {code: COUNTRY_LABELS.get(code, code) for code in all_countries}
-selected_countries = st.sidebar.multiselect(
-    "Countries",
-    options=all_countries,
-    default=all_countries,
-    format_func=lambda code: country_options[code],
-    key="country_filter",
-)
+
+# Use a checkbox popover instead of st.multiselect. Streamlit's native multiselect
+# creates selected-token chips inside the input; in this dashboard's custom CSS those
+# tokens rendered as empty boxes. A popover has no selected-token chips at all.
+COUNTRY_STATE_KEY = "mdp_selected_countries"
+if COUNTRY_STATE_KEY not in st.session_state:
+    st.session_state[COUNTRY_STATE_KEY] = list(all_countries)
+for code in all_countries:
+    checkbox_key = f"mdp_country_choice_{code}"
+    if checkbox_key not in st.session_state:
+        st.session_state[checkbox_key] = code in st.session_state[COUNTRY_STATE_KEY]
+
+selected_count = sum(bool(st.session_state.get(f"mdp_country_choice_{code}", False)) for code in all_countries)
+with st.sidebar.popover(
+    f"Countries · {selected_count}/{len(all_countries)} selected",
+    width="stretch",
+):
+    action_all, action_none = st.columns(2)
+    if action_all.button("Select all", key="mdp_select_all_countries", width="stretch"):
+        for code in all_countries:
+            st.session_state[f"mdp_country_choice_{code}"] = True
+    if action_none.button("Clear", key="mdp_clear_countries", width="stretch"):
+        for code in all_countries:
+            st.session_state[f"mdp_country_choice_{code}"] = False
+    for code in all_countries:
+        st.checkbox(country_options[code], key=f"mdp_country_choice_{code}")
+
+selected_countries = [
+    code for code in all_countries
+    if bool(st.session_state.get(f"mdp_country_choice_{code}", False))
+]
+st.session_state[COUNTRY_STATE_KEY] = selected_countries
+
+# Render the selected values once, as readable HTML badges below the popover button.
+if selected_countries:
+    selected_country_badges = "".join(
+        f"<span class='mdp-selected-country-chip'>{html_escape(country_options[code])}</span>"
+        for code in selected_countries
+    )
+    st.sidebar.markdown(
+        f"<div class='mdp-selected-country-wrap' aria-label='Selected countries'>{selected_country_badges}</div>",
+        unsafe_allow_html=True,
+    )
+else:
+    st.sidebar.markdown(
+        "<div class='mdp-selected-country-empty'>No countries selected</div>",
+        unsafe_allow_html=True,
+    )
 
 indicator_codes = [c for c in INDICATOR_ORDER if c in data["indicator_code"].unique()]
 indicator_codes += sorted(set(data["indicator_code"].unique()) - set(indicator_codes))
