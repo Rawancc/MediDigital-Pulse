@@ -1,0 +1,51 @@
+{
+  "project": "MediDigital Pulse",
+  "retrieved_at_utc": "2026-11-23T23:34:06+00:00",
+  "source": "World Development Indicators (WDI), World Bank Indicators API v2",
+  "year_range_requested": "2000:2025",
+  "countries_requested": [
+    "EGY",
+    "ITA",
+    "LBY",
+    "MAR",
+    "TUN"
+  ],
+  "indicators_requested": [
+    "IT.CEL.SETS.P2",
+    "IT.NET.BBND.P2",
+    "IT.NET.SECR.P6",
+    "IT.NET.USER.ZS"
+  ],
+  "api_pages_downloaded": 4,
+  "total_observations": 520,
+  "non_missing_observations": 428,
+  "missing_observations": 92,
+  "duplicate_business_keys": 0,
+  "unique_countries_returned": [
+    "EGY",
+    "ITA",
+    "LBY",
+    "MAR",
+    "TUN"
+  ],
+  "unique_indicators_returned": [
+    "IT.CEL.SETS.P2",
+    "IT.NET.BBND.P2",
+    "IT.NET.SECR.P6",
+    "IT.NET.USER.ZS"
+  ],
+  "observed_year_min": 2000,
+  "observed_year_max": 2025,
+  "country_coverage_complete": true,
+  "indicator_coverage_complete": true,
+  "primary_key": [
+    "country_code",
+    "indicator_code",
+    "year"
+  ],
+  "notes": [
+    "Blank values represent missing observations; they are not zero.",
+    "Latest reporting years may differ by country and indicator.",
+    "The API response snapshots are retained in data/raw/api_responses/ for lineage."
+  ]
+}

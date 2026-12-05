@@ -1,0 +1,48 @@
+{
+  "project": "MediDigital Pulse",
+  "countries": {
+    "EGY": "Egypt",
+    "ITA": "Italy",
+    "TUN": "Tunisia",
+    "MAR": "Morocco",
+    "LBY": "Libya"
+  },
+  "year_start": 2000,
+  "year_end": 2025,
+  "indicators": [
+    {
+      "code": "IT.NET.USER.ZS",
+      "name": "Individuals using the Internet (% of population)",
+      "unit": "% of population",
+      "source_organization": "International Telecommunication Union (ITU)",
+      "description": "Share of individuals who used the Internet from any location in the last three months.",
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    {
+      "code": "IT.NET.BBND.P2",
+      "name": "Fixed broadband subscriptions (per 100 people)",
+      "unit": "subscriptions per 100 people",
+      "source_organization": "International Telecommunication Union (ITU)",
+      "description": "Fixed high-speed Internet subscriptions per 100 people; excludes mobile-cellular data subscriptions.",
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2"
+    },
+    {
+      "code": "IT.CEL.SETS.P2",
+      "name": "Mobile cellular subscriptions (per 100 people)",
+      "unit": "subscriptions per 100 people",
+      "source_organization": "International Telecommunication Union (ITU)",
+      "description": "Active mobile cellular subscriptions offering voice communications per 100 people.",
+      "source_url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+    },
+    {
+      "code": "IT.NET.SECR.P6",
+      "name": "Secure Internet servers (per 1 million people)",
+      "unit": "servers per 1 million people",
+      "source_organization": "Netcraft Secure Server Survey and World Bank population estimates",
+      "description": "Distinct publicly trusted TLS/SSL certificates identified by the Netcraft survey, normalized per one million people.",
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.SECR.P6"
+    }
+  ],
+  "data_source": "World Development Indicators (WDI), World Bank Indicators API v2",
+  "api_base_url": "https://api.worldbank.org/v2"
+}

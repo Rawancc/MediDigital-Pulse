@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+.aws/
+.streamlit/secrets.toml
+
+# Local/generated artifacts (do not publish Lambda deployment packages or IAM policy files)
+artifacts/
+MediDigital_Pulse_Sidebar_Fix_Pack/
+README_DASHBOARD_ADDON.md
+README_VISUAL_REDESIGN.md
+README_VISUAL_REFINEMENT.md
+INSTALL_FIX.txt
+STAGE_2_INSTRUCTIONS.txt
+*.zip
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

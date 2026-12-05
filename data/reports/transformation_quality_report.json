@@ -1,0 +1,194 @@
+{
+  "project": "MediDigital Pulse",
+  "processed_at_utc": "2026-11-30T04:13:56+00:00",
+  "input_file": "C:\\Users\\rmt2\\Downloads\\MediDigital_Pulse_Starter\\medidigital_pulse_starter\\data\\staging\\world_bank_observations.csv",
+  "output_files": {
+    "curated": "C:\\Users\\rmt2\\Downloads\\MediDigital_Pulse_Starter\\medidigital_pulse_starter\\data\\curated\\medidigital_observations.csv",
+    "quarantine": "C:\\Users\\rmt2\\Downloads\\MediDigital_Pulse_Starter\\medidigital_pulse_starter\\data\\quarantine\\rejected_records.csv",
+    "quality_report": "C:\\Users\\rmt2\\Downloads\\MediDigital_Pulse_Starter\\medidigital_pulse_starter\\data\\reports\\transformation_quality_report.json"
+  },
+  "record_counts": {
+    "input": 520,
+    "curated": 520,
+    "quarantined": 0,
+    "missing_values_preserved_in_curated": 92
+  },
+  "duplicate_business_key_groups": 0,
+  "validation_rejection_counts": {},
+  "missingness_by_country_indicator": [
+    {
+      "country_code": "EGY",
+      "indicator_code": "IT.CEL.SETS.P2",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "EGY",
+      "indicator_code": "IT.NET.BBND.P2",
+      "total": 26,
+      "valid": 23,
+      "missing": 3
+    },
+    {
+      "country_code": "EGY",
+      "indicator_code": "IT.NET.SECR.P6",
+      "total": 26,
+      "valid": 15,
+      "missing": 11
+    },
+    {
+      "country_code": "EGY",
+      "indicator_code": "IT.NET.USER.ZS",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "ITA",
+      "indicator_code": "IT.CEL.SETS.P2",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "ITA",
+      "indicator_code": "IT.NET.BBND.P2",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "ITA",
+      "indicator_code": "IT.NET.SECR.P6",
+      "total": 26,
+      "valid": 15,
+      "missing": 11
+    },
+    {
+      "country_code": "ITA",
+      "indicator_code": "IT.NET.USER.ZS",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "LBY",
+      "indicator_code": "IT.CEL.SETS.P2",
+      "total": 26,
+      "valid": 22,
+      "missing": 4
+    },
+    {
+      "country_code": "LBY",
+      "indicator_code": "IT.NET.BBND.P2",
+      "total": 26,
+      "valid": 14,
+      "missing": 12
+    },
+    {
+      "country_code": "LBY",
+      "indicator_code": "IT.NET.SECR.P6",
+      "total": 26,
+      "valid": 15,
+      "missing": 11
+    },
+    {
+      "country_code": "LBY",
+      "indicator_code": "IT.NET.USER.ZS",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "MAR",
+      "indicator_code": "IT.CEL.SETS.P2",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "MAR",
+      "indicator_code": "IT.NET.BBND.P2",
+      "total": 26,
+      "valid": 23,
+      "missing": 3
+    },
+    {
+      "country_code": "MAR",
+      "indicator_code": "IT.NET.SECR.P6",
+      "total": 26,
+      "valid": 15,
+      "missing": 11
+    },
+    {
+      "country_code": "MAR",
+      "indicator_code": "IT.NET.USER.ZS",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "TUN",
+      "indicator_code": "IT.CEL.SETS.P2",
+      "total": 26,
+      "valid": 25,
+      "missing": 1
+    },
+    {
+      "country_code": "TUN",
+      "indicator_code": "IT.NET.BBND.P2",
+      "total": 26,
+      "valid": 23,
+      "missing": 3
+    },
+    {
+      "country_code": "TUN",
+      "indicator_code": "IT.NET.SECR.P6",
+      "total": 26,
+      "valid": 15,
+      "missing": 11
+    },
+    {
+      "country_code": "TUN",
+      "indicator_code": "IT.NET.USER.ZS",
+      "total": 26,
+      "valid": 23,
+      "missing": 3
+    }
+  ],
+  "coverage": {
+    "countries_returned": [
+      "EGY",
+      "ITA",
+      "LBY",
+      "MAR",
+      "TUN"
+    ],
+    "indicators_returned": [
+      "IT.CEL.SETS.P2",
+      "IT.NET.BBND.P2",
+      "IT.NET.SECR.P6",
+      "IT.NET.USER.ZS"
+    ],
+    "all_configured_countries_present": true,
+    "all_configured_indicators_present": true
+  },
+  "quality_checks": {
+    "required_schema_columns_present": true,
+    "country_codes_within_config": true,
+    "indicator_codes_within_config": true,
+    "no_duplicate_business_keys_in_curated": true,
+    "no_negative_values_in_curated": true,
+    "internet_user_percentages_within_0_100": true,
+    "missing_source_values_preserved": true
+  },
+  "quality_status": "PASS",
+  "design_notes": [
+    "Missing source observations are preserved in curated output and are not treated as invalid records.",
+    "Only malformed, out-of-domain, or duplicate-key records are quarantined.",
+    "Reruns overwrite derived outputs from the same staging input; they do not append duplicate records.",
+    "IT.NET.USER.ZS is a population percentage bounded by 0 and 100.",
+    "Subscription density and secure-server indicators are not percentages and may exceed 100."
+  ]
+}

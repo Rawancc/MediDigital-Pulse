@@ -1,0 +1,21 @@
+country_code,country_name,indicator_code,indicator_name,unit,observation_count,available_value_count,missing_value_count,minimum_value,maximum_value,average_value,latest_available_year,latest_available_value
+EGY,"Egypt, Arab Rep.",IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),subscriptions per 100 people,26,25,1,1.8607538216263,104.585398175604,64.417705,2024,97.1295066037455
+EGY,"Egypt, Arab Rep.",IT.NET.BBND.P2,Fixed broadband subscriptions (per 100 people),subscriptions per 100 people,26,23,3,0.0668121413808763,11.6871225241757,4.070272,2024,11.6871225241757
+EGY,"Egypt, Arab Rep.",IT.NET.SECR.P6,Secure Internet servers (per 1 million people),servers per 1 million people,26,15,11,2.29830748600678,82.2047640355153,27.256241,2024,82.2047640355153
+EGY,"Egypt, Arab Rep.",IT.NET.USER.ZS,Individuals using the Internet (% of population),% of population,26,25,1,0.641265037504813,74.64839935,33.222245,2024,74.64839935
+ITA,Italy,IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),subscriptions per 100 people,26,25,1,73.7635413875173,160.558717223582,132.502944,2024,132.575141676252
+ITA,Italy,IT.NET.BBND.P2,Fixed broadband subscriptions (per 100 people),subscriptions per 100 people,26,25,1,0.20079551341108,31.8410876819321,20.084660,2024,31.7807732477772
+ITA,Italy,IT.NET.SECR.P6,Secure Internet servers (per 1 million people),servers per 1 million people,26,15,11,125.912314710843,30647.1608155582,11559.566493,2024,30647.1608155582
+ITA,Italy,IT.NET.USER.ZS,Individuals using the Internet (% of population),% of population,26,25,1,23.1108742441037,89.2207202,54.289081,2024,89.2207202
+LBY,Libya,IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),subscriptions per 100 people,26,22,4,0.754002670300457,195.117849246865,104.626411,2022,192.97309381967
+LBY,Libya,IT.NET.BBND.P2,Fixed broadband subscriptions (per 100 people),subscriptions per 100 people,26,14,12,0.741600819831191,4.71896206577758,2.407564,2022,4.51840823499527
+LBY,Libya,IT.NET.SECR.P6,Secure Internet servers (per 1 million people),servers per 1 million people,26,15,11,1.07728123149866,1072.41071943502,315.105724,2024,388.564024255174
+LBY,Libya,IT.NET.USER.ZS,Individuals using the Internet (% of population),% of population,26,25,1,0.187042622337565,82.10469818,29.690146,2024,81.95449829
+MAR,Morocco,IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),subscriptions per 100 people,26,25,1,8.23967968684995,153.057260079672,93.164813,2024,153.057260079672
+MAR,Morocco,IT.NET.BBND.P2,Fixed broadband subscriptions (per 100 people),subscriptions per 100 people,26,23,3,0.00684975091908245,7.30282126551091,3.060614,2024,7.30282126551091
+MAR,Morocco,IT.NET.SECR.P6,Secure Internet servers (per 1 million people),servers per 1 million people,26,15,11,1.57082498742724,602.958637557022,249.700837,2024,577.319401374532
+MAR,Morocco,IT.NET.USER.ZS,Individuals using the Internet (% of population),% of population,26,25,1,0.693791244805455,91.2,47.473678,2024,91.2
+TUN,Tunisia,IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),subscriptions per 100 people,26,25,1,1.22033582404798,132.653682480562,91.082919,2024,117.606816067203
+TUN,Tunisia,IT.NET.BBND.P2,Fixed broadband subscriptions (per 100 people),subscriptions per 100 people,26,23,3,0.000260742725654025,14.9741523024679,5.826470,2024,14.9741523024679
+TUN,Tunisia,IT.NET.SECR.P6,Secure Internet servers (per 1 million people),servers per 1 million people,26,15,11,6.13042194022281,912.34833868462,277.655197,2024,912.34833868462
+TUN,Tunisia,IT.NET.USER.ZS,Individuals using the Internet (% of population),% of population,26,23,3,2.75074029298135,76.5,36.166401,2024,76.5

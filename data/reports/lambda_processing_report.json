@@ -1,0 +1,42 @@
+{
+  "project": "MediDigital Pulse",
+  "pipeline_component": "AWS Lambda World Bank Data Processor",
+  "processed_at_utc": "2026-11-30T04:14:15.108049+00:00",
+  "source": "s3://data-pipeline-rm-2026-4827/medidigital-pulse/curated/medidigital_observations.csv",
+  "output_summary": "s3://data-pipeline-rm-2026-4827/medidigital-pulse/processed/country_indicator_summary.csv",
+  "records_received": 520,
+  "unique_observation_keys": 520,
+  "records_with_values": 428,
+  "records_with_missing_values": 92,
+  "invalid_records": 0,
+  "duplicate_records": 0,
+  "countries": [
+    "EGY",
+    "ITA",
+    "LBY",
+    "MAR",
+    "TUN"
+  ],
+  "indicators": [
+    "IT.CEL.SETS.P2",
+    "IT.NET.BBND.P2",
+    "IT.NET.SECR.P6",
+    "IT.NET.USER.ZS"
+  ],
+  "year_range": {
+    "minimum": 2000,
+    "maximum": 2025
+  },
+  "country_indicator_groups": 20,
+  "data_quality": {
+    "status": "PASS",
+    "expected_observations": 520,
+    "actual_observations": 520,
+    "missing_combinations": 0,
+    "missing_values_preserved": true,
+    "missing_values_filled_with_zero": false,
+    "duplicate_check": "PASS",
+    "validation_errors": []
+  },
+  "processing_note": "Subscription rates per 100 people may exceed 100. Only the internet-user percentage is constrained to 0-100."
+}
